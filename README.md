@@ -4,6 +4,10 @@
 
 # Statement Reader
 
+**Live demo: https://personalfinance01.streamlit.app/**
+
+The free Streamlit tier sleeps after a while without visitors. If you see a wake-up screen, click the button and give it a few seconds.
+
 Bank statements are unreadable by design. `AMZN MKTP US*839201` tells you nothing. Statement Reader takes a CSV export from any bank, identifies the actual merchant behind each line, sorts it into a spending category, and hands back a plain-language read of where the money went - including the habits worth cutting and what it would take to save for something specific.
 
 ## What it does
