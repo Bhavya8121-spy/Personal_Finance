@@ -7,8 +7,12 @@ import streamlit as st
 # On Streamlit Cloud, secrets arrive in st.secrets, not the environment.
 # This makes them available to os.getenv() calls elsewhere (e.g. in
 # src/engine.py) without changing how that code reads the key locally.
-for _key, _value in st.secrets.items():
-    os.environ.setdefault(_key, str(_value))
+# Reading st.secrets raises when no secrets are configured; fall back to .env.
+try:
+    for _key, _value in st.secrets.items():
+        os.environ.setdefault(_key, str(_value))
+except Exception:
+    pass
 
 from src.database import create_tables
 from src.engine import analyze_transaction
@@ -27,7 +31,7 @@ MAX_FILE_SIZE_MB = 5
 MAX_TRANSACTIONS = 2000
 CURRENCIES = ["$", "₹", "€", "£", "¥", "No symbol"]
 
-st.set_page_config(page_title="Statement Reader", page_icon="💳", layout="centered")
+st.set_page_config(page_title="Statement Reader", page_icon=":material/receipt_long:", layout="centered")
 
 create_tables()
 history.create_history_tables()
@@ -52,7 +56,7 @@ for key, default in {
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
     --bg:#F6F6F4; --card:#FFFFFF; --ink:#16191D; --muted:#6B7380;
@@ -62,7 +66,7 @@ st.markdown("""
 .stApp { background: var(--bg); }
 .stApp, .stApp p, .stApp label, .stApp input, .stApp button,
 .stApp h1, .stApp h2, .stApp h3, .stApp div[data-testid="stMarkdownContainer"] {
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--ink);
 }
 
@@ -77,8 +81,7 @@ h2 { font-size: 1.05rem !important; font-weight: 600 !important; margin: 2.25rem
 .period { color: var(--muted); font-size: 0.85rem; margin: 1rem 0 0.7rem; }
 
 .hero-amount {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-size: 3.75rem; line-height: 1; letter-spacing: -0.015em;
+    font-size: 3.25rem; font-weight: 700; line-height: 1; letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
 }
 .hero-label { color: var(--muted); font-size: 0.92rem; margin-top: 0.55rem; }
